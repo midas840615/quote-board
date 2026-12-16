@@ -1,6 +1,6 @@
 {
   "name": "quote-board",
-  "version": "1.0.5",
+  "version": "1.0.0",
   "description": "기자재·시공 견적 현황판(HTML)을 웹 Outlook 메일로 세팅하고 업데이트하는 스킬",
   "author": {
     "name": "견적 현황판"
