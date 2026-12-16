@@ -14,10 +14,10 @@
 배포 위치: https://github.com/midas840615/quote-board (공개 — 받을 때 로그인 필요 없음)
 
 | 모든 도구 (Claude · Codex · Antigravity · Gemini 등) | 위 주소에서 **Code → Download ZIP**(또는 전달받은 zip)을 받아 풀고 `스킬_설치하기.bat`을 더블클릭한다. 스킬이 Claude용(`%USERPROFILE%\.claude\skills\quote-board`)과 Codex · Antigravity · Gemini 공통(`%USERPROFILE%\.agents\skills\quote-board`)에 들어가고 작업 폴더 `바탕화면\견적현황판\`이 생긴다. 새 판도 같은 방법이며, 스킬 폴더만 바뀌고 작업 폴더의 현황판은 그대로다 |
-| Claude (bat 대신) | 대화창에 `/plugin marketplace add midas840615/quote-board` → `/plugin install quote-board@quote-board-market`. 설치한 뒤 새 세션을 열면 작업 폴더 `바탕화면\견적현황판\`이 생긴다(`hooks\`). 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
+| Claude (bat 대신) | 대화창에 `/plugin marketplace add midas840615/quote-board` → `/plugin install quote-board@quote-board-market`. 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
 | Node.js가 있는 경우 (bat 대신) | 터미널에서 `npx skills add midas840615/quote-board` — 쓰는 AI 도구를 골라 설치하고, 새 판은 `npx skills update` |
 
-설치한 뒤 AI 도구에서 `바탕화면\견적현황판` 폴더를 열고 아래 「시작 방법」대로 요청한다. 도구가 열려 있었다면 새 대화를 시작한다.
+설치한 뒤 AI 도구에서 새 대화를 열고 아래 「시작 방법」대로 요청한다(도구가 열려 있었다면 새 대화). 처음 세팅할 때 현황판을 둘 곳을 묻고(추천: `바탕화면\견적현황판`), 그다음부터는 그 폴더를 열고 요청한다. 폴더를 옮겨도 옮긴 폴더를 열면 이어진다(`SKILL.md` 「작업 폴더」).
 
 ## 들어 있는 파일
 
@@ -27,7 +27,7 @@
 | `02_업데이트_질문.md` | **업데이트하면서 물어볼 내용.** 메일을 처리하는 동안 어떤 때 무엇을 묻는지. |
 | `SKILL.md` | 스킬 시작 파일 — AI 도구가 요청에 맞으면 불러온다. 작업 폴더 위치와 읽는 순서 |
 | `스킬_설치하기.bat` · `install-skill.ps1` | 스킬 설치(위 「설치」) |
-| `hooks\` | 작업 폴더 `바탕화면\견적현황판\`과 시작 파일을 없을 때만 만드는 스크립트 — Claude 플러그인은 세션 시작 때, bat은 설치 때 실행 |
+| `tools\pick-folder.ps1` | 처음 세팅할 때 현황판을 둘 폴더를 고르는 선택 창 |
 | `.claude-plugin\` | Claude 플러그인 · 마켓플레이스 정보(`.claude-plugin\plugin.json`의 `version`이 판 번호) |
 | `AGENTS.md` · `CLAUDE.md` · `GEMINI.md` | 설치하지 않고 이 폴더를 바로 열어 쓸 때 AI 도구가 먼저 읽는 시작 파일(도구마다 이름이 달라 세 개). 내용은 「`00_README.md`부터 읽고 따른다」 한 줄 |
 | `03_메일처리_절차서.md` | AI가 메일을 분류·반영하고 첨부를 받아 저장할 때 따르는 공통 지침. 세팅 때 현황판 폴더(`SKILL.md` 「작업 폴더」)에 `메일처리_절차서.md`로 복사해 1장 「내 환경 값」을 채워 쓴다(이 원본은 그대로 둠). |
@@ -42,7 +42,7 @@
 1. 작업 도구의 브라우저에서 웹 Outlook(`https://outlook.office365.com/mail/`)에 로그인한다(로그인·휴대폰 인증은 본인이 한다). AI가 로그인 화면을 열어 두고, 마쳤는지 묻는다.
 2. **세팅:** AI에게 「우리 분야 견적 현황판 세팅해 줘」라고 요청한다. AI는 먼저 기준 PJT(세팅에 쓸 프로젝트)와 기자재·시공 여부 두 가지만 묻고 바로 그 메일을 읽어 분야에 맞는 현황판을 만든다. 분야·품목·조회 기간은 메일에서 알아내고, 품목별 설계 TBE 유무(메일 근거를 보여 줌)·Teams 사용 여부·회사 업체 조회 시스템의 업체 등록정보 업데이트 여부는 메일을 읽은 뒤 묻는다. 이 단계에서는 메일만 읽고 분류하며 첨부를 받거나 폴더를 만들지 않는다. 만든 뒤 적용한 값을 요약해 보여 주면 바꿀 것만 말한다.
 3. **새 견적:** 「새 견적 시작해 줘」라고 요청한다. AI가 프로젝트·품목·업체·설계 담당자·프로젝트 개요·견적서 폴더 위치를 묻고 새 현황판을 만든다.
-4. **평소:** 「메일 처리해줘」 또는 「절차서대로 진행해줘」라고 요청하면 AI가 자기용 `메일처리_절차서.md`(세팅 때 만듦)대로 새 메일을 반영하고 첨부를 받아 저장한다. 처리하면서 정해야 할 것은 질문 창으로 하나씩 묻는다.
+4. **평소:** 현황판을 둔 폴더를 열고 「견적 현황판 업데이트해 줘」 · 「메일 처리해줘」 또는 「절차서대로 진행해줘」라고 요청하면 AI가 자기용 `메일처리_절차서.md`(세팅 때 만듦)대로 새 메일을 반영하고 첨부를 받아 저장한다. 처리하면서 정해야 할 것은 질문 창으로 하나씩 묻는다.
 
 ## 기능 (필요에 따라 빼거나 더할 수 있음)
 
