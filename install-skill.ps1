@@ -30,7 +30,7 @@ try {
   Write-Host "  작업 폴더: $work"
   Write-Host ""
   Write-Host "AI 도구(Claude · Codex · Antigravity 등)에서 새 대화를 열고 「견적 현황판 세팅해 줘」라고 요청하세요."
-  Write-Host "평소에는 위 작업 폴더를 열고 「견적 현황판 업데이트해 줘」라고 하면 됩니다."
+  Write-Host "평소에는 세팅한 대화에서 이어서 「견적 현황판 업데이트해 줘」라고 하면 됩니다(새 대화는 위 작업 폴더를 열고)."
   if (-not $env:QB_HOME) { Start-Process explorer.exe $work }
 } catch {
   Write-Host ""
