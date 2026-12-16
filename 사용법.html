@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적 현황판 사용법</title>
+<style>
+  :root { --blue:#1f5fbf; --blue-soft:#eaf1fc; --ink:#1d2330; --sub:#5a6475; --line:#dbe2ee; --warn:#b4541a; --warn-soft:#fdf1e7; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#f5f7fb; color:var(--ink); font-family:"맑은 고딕","Malgun Gothic",sans-serif; font-size:19px; line-height:1.65; }
+  .wrap { overflow-wrap:anywhere; max-width:880px; margin:0 auto; padding:36px 24px 60px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:-0.5px; }
+  .ver { color:var(--sub); font-size:16px; margin-bottom:28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 26px; margin-bottom:18px; }
+  .card h2 { display:flex; align-items:center; gap:14px; font-size:24px; margin:0 0 12px; }
+  .num { flex:none; width:42px; height:42px; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .tag { font-size:15px; font-weight:400; color:var(--blue); background:var(--blue-soft); border-radius:999px; padding:2px 12px; }
+  ol, ul { margin:6px 0; padding-left:26px; }
+  li { margin:6px 0; }
+  .say { display:inline-block; background:var(--blue-soft); color:var(--blue); font-weight:700; border-radius:10px; padding:6px 16px; margin:4px 0; font-size:21px; }
+  .cmd { display:flex; align-items:center; gap:10px; background:#1d2330; color:#fff; border-radius:10px; padding:10px 12px 10px 16px; margin:8px 0; font-family:Consolas,"맑은 고딕",monospace; font-size:17px; }
+  .cmd code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; }
+  .copy { flex:none; border:0; border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-family:"맑은 고딕",sans-serif; font-size:15px; padding:5px 14px; cursor:pointer; transition:transform .12s, box-shadow .12s, background .12s; }
+  .copy:hover { transform:translateY(-2px); box-shadow:0 3px 8px rgba(0,0,0,.25); background:#eaf1fc; }
+  .copy.done { background:#d9f2df; }
+  table { width:100%; border-collapse:collapse; margin:6px 0; }
+  td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
+  td:first-child { width:52%; font-weight:700; }
+  td:last-child { color:var(--blue); }
+  .path { font-weight:700; }
+  .nb { white-space:nowrap; }
+  .note { background:var(--warn-soft); border-color:#f1d2bb; }
+  .note h2 { color:var(--warn); }
+  .note .num { background:var(--warn); }
+  .small { color:var(--sub); font-size:16px; }
+  a { color:var(--blue); text-decoration:underline solid; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>견적 현황판 사용법</h1>
+  <div class="ver">quote-board 1.0.5 · Claude 기준</div>
+
+  <div class="card">
+    <h2><span class="num">1</span>설치 <span class="tag">처음 한 번</span></h2>
+    <ol>
+      <li>Claude 실행 → <b>Code 탭</b></li>
+      <li>아래 두 줄을 한 줄씩 입력
+        <div class="cmd"><code>/plugin marketplace add midas840615/quote-board</code><button class="copy">복사</button></div>
+        <div class="cmd"><code>/plugin install quote-board@quote-board-market</code><button class="copy">복사</button></div>
+      </li>
+      <li><b>새 대화 열기</b> <span class="small nb">(Claude 재시작은 필요 없음)</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>현황판 만들기 <span class="tag">처음 한 번</span></h2>
+    <ol>
+      <li>새 대화에서 이렇게 요청<br><span class="say">「견적 현황판 세팅해 줘」</span></li>
+      <li>묻는 것에 차례로 답하기
+        <table>
+          <tr><td>어디에 둘까요?</td><td>1번 <span class="nb">(바탕화면)</span></td></tr>
+          <tr><td>폴더 밖에 써도 되나요?</td><td>허용</td></tr>
+          <tr><td>Outlook 로그인 화면</td><td>직접 로그인</td></tr>
+          <tr><td>이미 진행 중인 PJT? 이제 시작하는 PJT?</td><td>맞는 쪽</td></tr>
+          <tr><td>어느 PJT 메일로 만들까요?</td><td>프로젝트 고르기</td></tr>
+          <tr><td>기자재? 시공?</td><td>맞는 쪽</td></tr>
+          <tr><td>메일·Teams를 언제부터 읽을까요?</td><td>보통 1번 <span class="nb">(첫 견적 요청일부터 오늘까지)</span></td></tr>
+        </table>
+      </li>
+      <li>바탕화면 <span class="path">견적현황판</span> 폴더에 현황판 생성</li>
+      <li>마지막 정리표에서 <b>틀린 것만</b> 말하기</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>새 PJT 현황판 <span class="tag">이제 시작하는 PJT만</span></h2>
+    <ol>
+      <li>이렇게 요청<br><span class="say">「새 견적 시작해 줘」</span></li>
+      <li>프로젝트 이름 · 품목 · 업체를 물으면 답하기</li>
+    </ol>
+    <p class="small">이미 진행 중인 PJT는 이 단계 없이 바로 4번으로</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span>매일 쓰기 <span class="tag">평소</span></h2>
+    <ol>
+      <li>새 대화를 열 때 폴더 선택 → <span class="path">바탕화면 › 견적현황판</span></li>
+      <li>이렇게 요청<br><span class="say">「견적 현황판 업데이트해 줘」</span></li>
+      <li>지난번 이후 새 메일만 정리 · 묻는 것은 고르기만</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">5</span>결과 보기</h2>
+    <p><span class="path">바탕화면 › 견적현황판 › 프로젝트 폴더</span>의 <b>「…견적현황_날짜」 파일</b>을 두 번 클릭</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">6</span>새 판 받기 <span class="tag">새 판이 나왔을 때</span></h2>
+    <div class="cmd"><code>/plugin marketplace update quote-board-market</code><button class="copy">복사</button></div>
+    <p>입력 뒤 새 대화 열기 · 만들어 둔 현황판은 그대로</p>
+  </div>
+
+  <div class="card note">
+    <h2><span class="num">!</span>꼭 알아 둘 것</h2>
+    <ul>
+      <li>메일은 AI가 보내지 않음 — 보낼 글만 준비</li>
+      <li>비밀번호는 본인이 직접 입력</li>
+      <li>폴더를 옮겼으면 옮긴 폴더를 열고 시작</li>
+      <li>Claude 외 다른 AI 도구 <span class="nb">(Codex 등)</span>: <a href="https://github.com/midas840615/quote-board">GitHub</a>에서 zip 받기 → 압축 풀기 → <b class="nb">스킬_설치하기.bat</b> 두 번 클릭</li>
+    </ul>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.previousElementSibling.textContent;
+    var ok = function () { b.textContent = '복사됨'; b.classList.add('done'); setTimeout(function () { b.textContent = '복사'; b.classList.remove('done'); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { fallback(t); ok(); });
+    else { fallback(t); ok(); }
+  });
+});
+function fallback(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+</script>
+</body>
+</html>
