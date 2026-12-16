@@ -11,8 +11,11 @@
 
 | 쓰는 AI 도구 | 방법 |
 |---|---|
-| 모든 도구 (Claude · Codex · Antigravity · Gemini 등) | 받은 zip을 풀고 `스킬_설치하기.bat`을 더블클릭한다. 스킬이 Claude용(`%USERPROFILE%\.claude\skills\quote-board`)과 Codex · Antigravity · Gemini 공통(`%USERPROFILE%\.agents\skills\quote-board`)에 들어가고 작업 폴더 `바탕화면\견적현황판\`이 생긴다. 새 판도 같은 방법이며, 스킬 폴더만 바뀌고 작업 폴더의 현황판은 그대로다 |
-| Claude (저장소를 받은 경우) | 대화창에 `/plugin marketplace add <저장소 주소>` → `/plugin install quote-board@quote-board-market`. 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
+배포 위치: https://github.com/midas840615/quote-board (공개 — 받을 때 로그인 필요 없음)
+
+| 모든 도구 (Claude · Codex · Antigravity · Gemini 등) | 위 주소에서 **Code → Download ZIP**(또는 전달받은 zip)을 받아 풀고 `스킬_설치하기.bat`을 더블클릭한다. 스킬이 Claude용(`%USERPROFILE%\.claude\skills\quote-board`)과 Codex · Antigravity · Gemini 공통(`%USERPROFILE%\.agents\skills\quote-board`)에 들어가고 작업 폴더 `바탕화면\견적현황판\`이 생긴다. 새 판도 같은 방법이며, 스킬 폴더만 바뀌고 작업 폴더의 현황판은 그대로다 |
+| Claude (bat 대신) | 대화창에 `/plugin marketplace add midas840615/quote-board` → `/plugin install quote-board@quote-board-market`. 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
+| Node.js가 있는 경우 (bat 대신) | 터미널에서 `npx skills add midas840615/quote-board` — 쓰는 AI 도구를 골라 설치하고, 새 판은 `npx skills update` |
 
 설치한 뒤 AI 도구에서 `바탕화면\견적현황판` 폴더를 열고 아래 「시작 방법」대로 요청한다. 도구가 열려 있었다면 새 대화를 시작한다.
 
