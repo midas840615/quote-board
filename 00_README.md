@@ -14,7 +14,7 @@
 배포 위치: https://github.com/midas840615/quote-board (공개 — 받을 때 로그인 필요 없음)
 
 | 모든 도구 (Claude · Codex · Antigravity · Gemini 등) | 위 주소에서 **Code → Download ZIP**(또는 전달받은 zip)을 받아 풀고 `스킬_설치하기.bat`을 더블클릭한다. 스킬이 Claude용(`%USERPROFILE%\.claude\skills\quote-board`)과 Codex · Antigravity · Gemini 공통(`%USERPROFILE%\.agents\skills\quote-board`)에 들어가고 작업 폴더 `바탕화면\견적현황판\`이 생긴다. 새 판도 같은 방법이며, 스킬 폴더만 바뀌고 작업 폴더의 현황판은 그대로다 |
-| Claude (bat 대신) | 대화창에 `/plugin marketplace add midas840615/quote-board` → `/plugin install quote-board@quote-board-market`. 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
+| Claude (bat 대신) | 대화창에 `/plugin marketplace add midas840615/quote-board` → `/plugin install quote-board@quote-board-market`. 설치한 뒤 새 세션을 열면 작업 폴더 `바탕화면\견적현황판\`이 생긴다(`hooks\`). 새 판은 `/plugin marketplace update quote-board-market`(또는 `/plugin` → Marketplaces에서 자동 업데이트). bat과 함께 쓰지 않는다(같은 스킬이 둘로 보임) |
 | Node.js가 있는 경우 (bat 대신) | 터미널에서 `npx skills add midas840615/quote-board` — 쓰는 AI 도구를 골라 설치하고, 새 판은 `npx skills update` |
 
 설치한 뒤 AI 도구에서 `바탕화면\견적현황판` 폴더를 열고 아래 「시작 방법」대로 요청한다. 도구가 열려 있었다면 새 대화를 시작한다.
@@ -27,6 +27,7 @@
 | `02_업데이트_질문.md` | **업데이트하면서 물어볼 내용.** 메일을 처리하는 동안 어떤 때 무엇을 묻는지. |
 | `SKILL.md` | 스킬 시작 파일 — AI 도구가 요청에 맞으면 불러온다. 작업 폴더 위치와 읽는 순서 |
 | `스킬_설치하기.bat` · `install-skill.ps1` | 스킬 설치(위 「설치」) |
+| `hooks\` | 작업 폴더 `바탕화면\견적현황판\`과 시작 파일을 없을 때만 만드는 스크립트 — Claude 플러그인은 세션 시작 때, bat은 설치 때 실행 |
 | `.claude-plugin\` | Claude 플러그인 · 마켓플레이스 정보(`.claude-plugin\plugin.json`의 `version`이 판 번호) |
 | `AGENTS.md` · `CLAUDE.md` · `GEMINI.md` | 설치하지 않고 이 폴더를 바로 열어 쓸 때 AI 도구가 먼저 읽는 시작 파일(도구마다 이름이 달라 세 개). 내용은 「`00_README.md`부터 읽고 따른다」 한 줄 |
 | `03_메일처리_절차서.md` | AI가 메일을 분류·반영하고 첨부를 받아 저장할 때 따르는 공통 지침. 세팅 때 현황판 폴더(`SKILL.md` 「작업 폴더」)에 `메일처리_절차서.md`로 복사해 1장 「내 환경 값」을 채워 쓴다(이 원본은 그대로 둠). |

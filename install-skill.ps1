@@ -6,7 +6,6 @@ $ErrorActionPreference = 'Stop'
 $name = 'quote-board'
 $src  = $PSScriptRoot
 $home_ = if ($env:QB_HOME) { $env:QB_HOME } else { $env:USERPROFILE }
-$desk  = if ($env:QB_DESKTOP) { $env:QB_DESKTOP } else { [Environment]::GetFolderPath('Desktop') }
 try {
   if (-not (Test-Path (Join-Path $src 'SKILL.md'))) { throw "SKILL.md가 없습니다. 압축을 푼 폴더에서 실행해 주세요: $src" }
   $done = @()
@@ -16,13 +15,8 @@ try {
     if ($LASTEXITCODE -ge 8) { throw "복사 실패($LASTEXITCODE): $t" }
     $done += $t
   }
-  $work = Join-Path $desk '견적현황판'
-  New-Item -ItemType Directory -Force -Path $work | Out-Null
-  $start = "# 시작`r`n`r`n견적 현황판 일은 ``quote-board`` 스킬을 따른다. 스킬이 보이지 않으면 ``$home_\.agents\skills\$name\SKILL.md``를 읽고 따른다.`r`n"
-  foreach ($f in 'AGENTS.md','CLAUDE.md','GEMINI.md') {
-    $p = Join-Path $work $f
-    if (-not (Test-Path $p)) { [IO.File]::WriteAllText($p, $start, (New-Object Text.UTF8Encoding $false)) }
-  }
+  $work = & (Join-Path $src 'hooks\make-workfolder.ps1') -PassThru | Select-Object -Last 1
+  if (-not $work) { throw '작업 폴더를 만들지 못했습니다.' }
   $ver = (Get-Content (Join-Path $src '.claude-plugin\plugin.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
   Write-Host ""
   Write-Host "설치 완료 (판 $ver)" -ForegroundColor Green

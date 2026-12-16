@@ -9,7 +9,7 @@ description: 기자재·시공 견적 현황판(HTML)을 웹 Outlook 메일로 �
 
 ## 작업 폴더
 
-- `바탕화면\견적현황판\` — 설치할 때 만들어진다. 없으면 만든다(바탕화면 위치는 PowerShell `[Environment]::GetFolderPath('Desktop')`).
+- `바탕화면\견적현황판\` — 설치 bat이나 Claude 플러그인 시작 훅(`hooks\make-workfolder.ps1`)이 만든다. 없으면 그 스크립트를 실행하거나 직접 만든다(바탕화면 위치는 PowerShell `[Environment]::GetFolderPath('Desktop')`).
 - 프로젝트마다 그 아래 `<프로젝트 약칭>_<분야>\`(문서의 「현황판 폴더」): 현황판 HTML, 자기용 `메일처리_절차서.md`, `<현황판 이름>_설정.json`, `Old Version\`, `폴더열기\`.
 - AI 도구는 `바탕화면\견적현황판\`을 열어 쓴다. 다른 폴더에서 열려 있어 그곳에 쓸 수 없으면 이유를 알리고 이 폴더를 열도록 안내한다.
 
