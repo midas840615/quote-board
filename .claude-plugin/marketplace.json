@@ -1,0 +1,14 @@
+{
+  "name": "quote-board-market",
+  "owner": {
+    "name": "견적 현황판"
+  },
+  "description": "견적 현황판 스킬 배포 목록",
+  "plugins": [
+    {
+      "name": "quote-board",
+      "source": "./",
+      "description": "기자재·시공 견적 현황판(HTML)을 웹 Outlook 메일로 세팅하고 업데이트하는 스킬"
+    }
+  ]
+}
