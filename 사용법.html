@@ -51,7 +51,13 @@
   .cmd code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:Consolas,"D2Coding",monospace; font-size:15px; }
   .qa td:first-child { width:52%; font-weight:600; }
   .qa td:last-child { color:var(--blue); font-weight:600; }
-  .sub { margin-top:12px; }
+  .rtoggle { margin-left:8px; font-size:12px; font-weight:800; font-family:inherit; color:var(--blue); background:#fff; border:1px solid var(--blue); border-radius:4px; padding:2px 9px; cursor:pointer; white-space:nowrap; vertical-align:1px; transition:transform .2s, box-shadow .2s, background .2s; }
+  .rtoggle:hover { transform:translateY(-2px); box-shadow:0 3px 8px rgba(21,120,183,.22); background:var(--tint); }
+  .rtoggle[aria-expanded="true"] { background:var(--blue); color:#fff; }
+  tr.fold { cursor:pointer; }
+  tr.fold:hover > td { background:#FBFCFD; }
+  .qa-wrap { margin-top:12px; cursor:default; }
+  .qa-wrap td { background:#fff !important; }
   .path .gt { color:var(--soft); margin:0 4px; }
   .shot { display:block; width:100%; border-top:1px solid var(--line); }
 
@@ -121,11 +127,8 @@
     <div class="box tablewrap"><table>
       <tr><th class="no">순서</th><th>할 일</th><th class="memo">참고</th></tr>
       <tr><td class="no"><span class="num">1</span></td><td>새 대화에서 요청<br><span class="say">「견적 현황판 세팅해 줘」</span></td><td class="memo"></td></tr>
-      <tr><td class="no"><span class="num">2</span></td><td>묻는 것에 차례로 답하기</td><td class="memo">아래 표</td></tr>
-      <tr><td class="no"><span class="num">3</span></td><td>바탕화면 <b>견적현황판</b> 폴더에 현황판 생성</td><td class="memo">메일 양에 따라 시간이 걸림</td></tr>
-      <tr><td class="no"><span class="num">4</span></td><td>마지막 정리표에서 <b>틀린 것만</b> 말하기</td><td class="memo"></td></tr>
-    </table></div>
-    <div class="box tablewrap sub"><table class="qa">
+      <tr class="fold" data-target="qa"><td class="no"><span class="num">2</span></td><td>묻는 것에 차례로 답하기 <button class="rtoggle" aria-expanded="false" aria-controls="qa">펼치기</button>
+        <div class="box tablewrap qa-wrap" id="qa" hidden><table class="qa">
       <tr><th>묻는 것</th><th>고를 것</th></tr>
       <tr><td>어디에 둘까요?</td><td>1번 <span class="nb">(바탕화면)</span></td></tr>
       <tr><td>폴더 밖에 써도 되나요?</td><td>허용</td></tr>
@@ -134,6 +137,9 @@
       <tr><td>어느 PJT 메일로 만들까요?</td><td>프로젝트 고르기</td></tr>
       <tr><td>기자재? 시공?</td><td>맞는 쪽</td></tr>
       <tr><td>메일 · Teams를 언제부터 읽을까요?</td><td>보통 1번 <span class="nb">(첫 견적 요청일부터 오늘까지)</span></td></tr>
+    </table></div></td><td class="memo">질문 7개와 고를 것</td></tr>
+      <tr><td class="no"><span class="num">3</span></td><td>바탕화면 <b>견적현황판</b> 폴더에 현황판 생성</td><td class="memo">메일 양에 따라 시간이 걸림</td></tr>
+      <tr><td class="no"><span class="num">4</span></td><td>마지막 정리표에서 <b>틀린 것만</b> 말하기</td><td class="memo"></td></tr>
     </table></div>
   </section>
 
@@ -183,6 +189,14 @@ document.querySelectorAll('.copy').forEach(function (b) {
     var ok = function () { b.textContent = '복사됨'; b.classList.add('done'); setTimeout(function () { b.textContent = '복사'; b.classList.remove('done'); }, 1500); };
     var fb = function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+});
+document.querySelectorAll('tr.fold').forEach(function (tr) {
+  var btn = tr.querySelector('.rtoggle'), box = document.getElementById(tr.dataset.target);
+  tr.addEventListener('click', function (e) {
+    if (box.contains(e.target)) return;
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open); btn.textContent = open ? '접기' : '펼치기'; box.hidden = !open;
   });
 });
 </script>
